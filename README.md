@@ -22,7 +22,7 @@ automatic updates, then restart Moonraker and Klipper.
 
 ## Notes
 
-- Adds one extra probe per probing point (QGL, mesh, PROBE). It is skipped during G28 homing.
+- Adds one extra probe per probing point (QGL, mesh, PROBE). The console shows "settling sample above was dropped" after the dropped probe line. It is skipped during G28 homing.
 - Relies on `probe_session` (klipper-toolchanger-easy) and `_probe`
   (Klipper's `SampleAveragingHelper`). If an update renames either, Klipper
   refuses to start with "no compatible probe session" naming the tool.

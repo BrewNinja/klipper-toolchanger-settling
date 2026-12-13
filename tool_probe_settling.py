@@ -31,7 +31,9 @@ class ToolProbeSettling:
             toolhead = self.printer.lookup_object('toolhead')
             probexy = toolhead.get_position()[:2]
             params = session.param_helper.get_probe_params(gcmd)
-            session._probe(gcmd)  # throwaway settling sample
+            epos = session._probe(gcmd)  # throwaway settling sample
+            self.printer.lookup_object('gcode').respond_info(
+                "settling sample above was dropped (z=%.6f)" % (epos.bed_z,))
             cur_z = toolhead.get_position()[2]
             toolhead.manual_move(
                 probexy + [cur_z + params['sample_retract_dist']],
