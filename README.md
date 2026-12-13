@@ -27,3 +27,24 @@ automatic updates, then restart Moonraker and Klipper.
   (Klipper's `SampleAveragingHelper`). If an update renames either, Klipper
   refuses to start with "no compatible probe session" naming the tool.
 - Untested. Check with `PROBE_ACCURACY SAMPLES=10` on a loaded tool.
+
+## Uninstall
+
+On the printer, over SSH:
+
+    rm ~/klipper/klippy/extras/tool_probe_settling.py
+    sed -i '/tool_probe_settling.py/d' ~/klipper/.git/info/exclude
+    rm -rf ~/klipper-toolchanger-settling
+
+Then:
+
+1. Delete the `[tool_probe_settling]` line from printer.cfg. Do this at the
+   same time as the removal above: Klipper will not start if the section
+   remains after the module is gone.
+2. If you added it to moonraker.conf, delete the
+   `[update_manager klipper-toolchanger-settling]` block, then run
+   `sudo systemctl restart moonraker`.
+3. Run `FIRMWARE_RESTART`.
+
+To turn it off without uninstalling, put `enabled: False` under
+`[tool_probe_settling]` and restart.
