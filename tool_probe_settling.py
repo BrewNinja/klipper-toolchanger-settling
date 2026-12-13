@@ -25,6 +25,9 @@ class ToolProbeSettling:
     def _wrap(self, session):
         orig = session.run_probe
         def run_probe(gcmd):
+            # Homing (G28) also runs through run_probe; skip there
+            if gcmd.get_command() == "G28":
+                return orig(gcmd)
             toolhead = self.printer.lookup_object('toolhead')
             probexy = toolhead.get_position()[:2]
             params = session.param_helper.get_probe_params(gcmd)
